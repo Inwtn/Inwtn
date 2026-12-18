@@ -466,7 +466,7 @@ def footer_wave():
 <g class="wave"><image href="{img64(os.path.join(HERE, 'art/greatwave.jpg'), q=86)}" x="340" y="-40" width="860" height="420" preserveAspectRatio="xMinYMid slice"/></g>
 <rect width="{W}" height="{H}" fill="url(#fl)"/><rect width="{W}" height="{H}" fill="url(#ft)"/>
 {foam}{pet}
-<g class="moon"><circle cx="360" cy="116" r="80" fill="url(#mg)"/><circle cx="360" cy="116" r="46" fill="url(#ln)"/></g>
+<g class="moon"><circle cx="282" cy="108" r="70" fill="url(#mg)"/><circle cx="282" cy="108" r="42" fill="url(#ln)"/></g>
 <text class="k" x="60" y="132">またね</text><text class="s" x="62" y="172">See you around.</text><text class="l" x="62" y="206">THANKS FOR VISITING · ISAAC ALMEIDA</text></g>
 <rect x="1" y="1" width="{W-2}" height="{H-2}" rx="8" fill="none" stroke="{GOLD2}" stroke-opacity=".75"/>{corners(W, H, GOLD, 12, .9)}'''
     return svg(W, H, body, css, fnt, 'またね, thanks for visiting')
