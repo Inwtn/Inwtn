@@ -453,25 +453,20 @@ def footer_wave():
 .foam{{animation:foam linear infinite;opacity:0}}@keyframes foam{{0%{{opacity:0;transform:translate(0,0)}}20%{{opacity:.9}}100%{{opacity:0;transform:translate(-40px,-30px)}}}}{pcss}'''
     r = random.Random(8)
     foam = ''.join(f'<circle class="foam" cx="{r.uniform(620,1000):.0f}" cy="{r.uniform(90,200):.0f}" r="{r.uniform(1,2.6):.1f}" fill="{CREAM}" style="animation-duration:{r.uniform(3,6):.1f}s;animation-delay:-{r.uniform(0,6):.1f}s"/>' for _ in range(26))
-    body = f'''<defs><linearGradient id="fl" x1="0" x2="1"><stop offset=".42" stop-color="{PANEL}"/><stop offset=".66" stop-color="{PANEL}" stop-opacity=".0"/></linearGradient>
+    body = f'''<defs><linearGradient id="fl" x1="0" x2="1"><stop offset=".3" stop-color="{PANEL}"/><stop offset=".47" stop-color="{PANEL}" stop-opacity=".0"/></linearGradient>
 <linearGradient id="ft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{PANEL}" stop-opacity=".7"/><stop offset=".3" stop-color="{PANEL}" stop-opacity="0"/></linearGradient>
 <pattern id="ln" width="8" height="6" patternUnits="userSpaceOnUse"><rect width="8" height="4" fill="{V}"/><rect y="4" width="8" height="2" fill="#8f2a1c"/></pattern>
-<radialGradient id="mg"><stop offset=".35" stop-color="#e0533c" stop-opacity=".28"/><stop offset="1" stop-color="#e0533c" stop-opacity="0"/></radialGradient>
+<radialGradient id="mg"><stop offset=".6" stop-color="{V}" stop-opacity=".35"/><stop offset="1" stop-color="#e0533c" stop-opacity="0"/></radialGradient>
 <radialGradient id="sunG" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#e8613f"/><stop offset=".65" stop-color="#c63d28"/><stop offset="1" stop-color="#8f2618"/></radialGradient>
 <pattern id="sunL" width="6" height="5" patternUnits="userSpaceOnUse"><rect width="6" height="1.3" fill="#5c160c"/></pattern>
 <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/>
 <feComponentTransfer><feFuncA type="linear" slope="1"/></feComponentTransfer></filter>
 <clipPath id="c"><rect width="{W}" height="{H}" rx="8"/></clipPath></defs>
 <g clip-path="url(#c)"><rect width="{W}" height="{H}" fill="{PANEL}"/>
-<g class="wave"><image href="{img64(os.path.join(HERE, 'art/greatwave.jpg'), q=86)}" x="440" y="-70" width="760" height="470" preserveAspectRatio="xMidYMid slice"/></g>
+<g class="wave"><image href="{img64(os.path.join(HERE, 'art/greatwave.jpg'), q=86)}" x="340" y="-40" width="860" height="420" preserveAspectRatio="xMinYMid slice"/></g>
 <rect width="{W}" height="{H}" fill="url(#fl)"/><rect width="{W}" height="{H}" fill="url(#ft)"/>
 {foam}{pet}
-<g class="moon"><circle cx="430" cy="124" r="120" fill="url(#mg)"/>
-<g filter="url(#rough)"><circle cx="430" cy="124" r="58" fill="url(#sunG)"/><circle cx="430" cy="124" r="58" fill="url(#sunL)" opacity=".35"/></g></g>
-<g class="kas1"><rect x="330" y="128" width="170" height="11" rx="5.5" fill="{PANEL}" stroke="{GOLD}" stroke-opacity=".55"/></g>
-<g class="kas2"><rect x="378" y="150" width="140" height="9" rx="4.5" fill="{PANEL}" stroke="{GOLD}" stroke-opacity=".4"/></g>
-<g class="kas1" style="animation-delay:-6s"><rect x="352" y="98" width="96" height="7" rx="3.5" fill="{PANEL}" stroke="{GOLD}" stroke-opacity=".35"/></g>
-<g class="flock">{''.join(f'<g transform="translate({dx} {dy}) scale({sc})"><g class="wg"><path d="M0 0 Q 10 -14 24 -16 Q 18 -6 6 2 Z" fill="{CREAM}"/></g><path d="M-14 2 Q 0 -2 14 1 Q 22 0 28 -2" stroke="{CREAM}" stroke-width="2.2" fill="none"/><g class="wg wl"><path d="M0 2 Q 8 12 20 14 Q 14 6 6 2 Z" fill="#cfc5b4"/></g></g>' for dx, dy, sc in [(0, 0, 1), (-34, 14, .8), (-62, -6, .66)])}</g>
+<g class="moon"><circle cx="360" cy="116" r="80" fill="url(#mg)"/><circle cx="360" cy="116" r="46" fill="url(#ln)"/></g>
 <text class="k" x="60" y="132">またね</text><text class="s" x="62" y="172">See you around.</text><text class="l" x="62" y="206">THANKS FOR VISITING · ISAAC ALMEIDA</text></g>
 <rect x="1" y="1" width="{W-2}" height="{H-2}" rx="8" fill="none" stroke="{GOLD2}" stroke-opacity=".75"/>{corners(W, H, GOLD, 12, .9)}'''
     return svg(W, H, body, css, fnt, 'またね, thanks for visiting')
