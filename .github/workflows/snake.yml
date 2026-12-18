@@ -18,12 +18,13 @@ jobs:
     permissions:
       contents: write
     steps:
+      # the snake in the README's palette: a vermilion snake over gold-leaf squares on sumi
       - uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake.svg?color_snake=#FFD735&color_dots=#141712,#38391E,#6C6A25,#AFA832,#D8CA3A
-            dist/github-snake-dark.svg?color_snake=#FFD735&color_dots=#141712,#38391E,#6C6A25,#AFA832,#D8CA3A
+            dist/github-snake.svg?color_snake=#c8402e&color_dots=#1a1714,#3a2a1c,#6b4a2a,#a9772f,#c9a45a
+            dist/github-snake-dark.svg?color_snake=#c8402e&color_dots=#1a1714,#3a2a1c,#6b4a2a,#a9772f,#c9a45a
 
       - uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
