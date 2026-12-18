@@ -14,14 +14,7 @@
 
 <p align="center"><img src="./assets/night/about.svg" width="100%" alt="whoami: Isaac Almeida, software engineer at 3D Lab. Focus: ERP modules, integrations, automation and applied generative AI. Origin: four years closing the books in finance, then software." /></p>
 
-I'm a **software engineer at 3D Lab**, building modules of the internal **ERP**, API integrations and automation with **generative AI**. Before code I spent four years in **financial operations**, closing the month and reconciling accounts, and that is still how I work: **understand the process before the first line**. It shows in the projects below, from a [bank reconciliation engine](https://github.com/Inwtn/bank-reconciliation) to a [financial research platform](https://github.com/Inwtn/MNEME), and in my [portfolio](https://isaac-reis.vercel.app), a film in fifteen shots.
-
-```yaml
-now:
-  building:  internal ERP modules at 3D Lab
-  shipping:  a portfolio that plays like a film (three.js, GLSL, GSAP)
-  studying:  Systems Analysis and Development, RAG, multi-step agents
-```
+<p align="center"><img src="./assets/night/note.svg" width="100%" alt="I'm a software engineer at 3D Lab, building modules of the internal ERP, API integrations and automation with generative AI. Before code I spent four years in financial operations, and that is still how I work: understand the process before the first line. Now: building internal ERP modules at 3D Lab; shipping a portfolio that plays like a film; studying Systems Analysis and Development, RAG and multi-step agents." /></p>
 
 <img src="./assets/night/h-works.svg" width="100%" alt="Works" />
 

@@ -413,8 +413,11 @@ def stack_panel():
 .ic{{transform-box:fill-box;transform-origin:center;animation:float 5s ease-in-out infinite}}@keyframes float{{50%{{transform:translateY(-3px)}}}}'''
     out, y, d = '', 52, 0
     for gk, gname, keys in groups:
-        out += f'<text class="k" x="40" y="{y+6}">{gk}</text><text class="g" x="72" y="{y+2}">{esc(gname.upper())}</text><path d="M{80+width("Mono", gname.upper(), 12)+40*0.25*len(gname):.0f} {y-2} H {W-40}" stroke="{GOLD}" stroke-opacity=".25"/>'
-        x = 40
+        lw = width("Mono", gname.upper(), 12) + 3 * len(gname) + 32
+        lx = (W - lw) / 2
+        out += (f'<path d="M60 {y-2} H {lx-18:.0f}" stroke="{GOLD}" stroke-opacity=".25"/><path d="M{lx+lw+18:.0f} {y-2} H {W-60}" stroke="{GOLD}" stroke-opacity=".25"/>'
+                f'<text class="k" x="{lx:.0f}" y="{y+6}">{gk}</text><text class="g" x="{lx+32:.0f}" y="{y+2}">{esc(gname.upper())}</text>')
+        n_ = len([k for k in keys if ICONS.get(k)]); x = (W - (n_ * tile + (n_ - 1) * 14)) / 2
         for k in keys:
             ic = ICONS.get(k)
             if not ic: continue
@@ -424,8 +427,10 @@ def stack_panel():
                     f'<text class="n" x="{x+tile/2}" y="{y+20+tile-12}" text-anchor="middle">{esc(ic["title"][:13])}</text></g>')
             x += tile + 14; d += 1
         y += 150
-    x = 40
-    out += f'<text class="k" x="40" y="{y+6}">技</text><text class="g" x="72" y="{y+2}">AI · AUTOMATION · SECURITY</text>'
+    lw = width('Mono', 'AI · AUTOMATION · SECURITY', 12) + 3 * 26 + 32; lx = (W - lw) / 2
+    out += (f'<path d="M60 {y-2} H {lx-18:.0f}" stroke="{GOLD}" stroke-opacity=".25"/><path d="M{lx+lw+18:.0f} {y-2} H {W-60}" stroke="{GOLD}" stroke-opacity=".25"/>'
+            f'<text class="k" x="{lx:.0f}" y="{y+6}">技</text><text class="g" x="{lx+32:.0f}" y="{y+2}">AI · AUTOMATION · SECURITY</text>')
+    ws = [width('Mono', e.upper(), 11.5) + len(e) + 30 for e in extra]; x = (W - (sum(ws) + 10 * (len(ws) - 1))) / 2
     for e in extra:
         w = width('Mono', e.upper(), 11.5) + len(e) * 1 + 30
         out += f'<rect x="{x}" y="{y+18}" width="{w:.0f}" height="30" rx="15" fill="none" stroke="{V2}" stroke-opacity=".7"/><text class="ch" x="{x+15}" y="{y+38}">{esc(e.upper())}</text>'
@@ -458,8 +463,52 @@ def footer_wave():
 <rect x="1" y="1" width="{W-2}" height="{H-2}" rx="8" fill="none" stroke="{GOLD2}" stroke-opacity=".75"/>{corners(W, H, GOLD, 12, .9)}'''
     return svg(W, H, body, css, fnt, 'またね, thanks for visiting')
 
+def note():
+    """the paragraph about me and the `now:` block, as a card"""
+    W = 1200
+    para = ("I'm a **software engineer at 3D Lab**, building modules of the internal **ERP**, API integrations and automation with **generative AI**. "
+            "Before code I spent four years in **financial operations**, closing the month and reconciling accounts, and that is still how I work: "
+            "**understand the process before the first line**. It shows in the projects below, from a **bank reconciliation engine** to a "
+            "**financial research platform**, and in my **portfolio**, a film in fifteen shots.")
+    now = [('building', 'internal ERP modules at 3D Lab'), ('shipping', 'a portfolio that plays like a film (three.js, GLSL, GSAP)'), ('studying', 'Systems Analysis and Development, RAG, multi-step agents')]
+    toks, b = [], False
+    for part in para.split('**'):
+        for w in part.split(): toks.append((w, b))
+        b = not b
+    lines, cur, cw, maxw, sz = [], [], 0, 1060, 18.5
+    for w, bold in toks:
+        ww = width('Body', w + ' ', sz)
+        if cw + ww > maxw and cur: lines.append(cur); cur, cw = [], 0
+        cur.append((w, bold)); cw += ww
+    lines.append(cur)
+    H = 70 + len(lines) * 32 + 40 + 44 + len(now) * 28 + 40
+    alltxt = para.replace('**', '') + ''.join(a + b for a, b in now) + 'now:'
+    fnt = fonts(Body=alltxt, Mono=alltxt, Brush='今')
+    css = f'''.p{{font-family:Body;font-size:{sz}px;fill:#d8cebd}}.bd{{fill:{GOLD};font-weight:700}}.m{{font-family:Mono;font-size:14.5px}}
+.kk{{fill:#e98a5a}}.vv{{fill:#cfe3c4}}.rw{{opacity:0;animation:rw .6s ease forwards}}@keyframes rw{{from{{opacity:0;transform:translateX(-8px)}}to{{opacity:1;transform:none}}}}
+.k{{font-family:Brush;font-size:28px;fill:{CREAM}}}.cur{{animation:blink 1s steps(1) infinite}}@keyframes blink{{50%{{opacity:0}}}}'''
+    y, txt = 70, ''
+    for ln in lines:
+        spans = ''
+        for j, (w, bo) in enumerate(ln):
+            nxt = ln[j + 1][0] if j + 1 < len(ln) else ''
+            sp = '' if nxt[:1] in ',.:;' else ' '
+            spans += f'<tspan class="{"bd" if bo else ""}">{esc(w)}{sp}</tspan>'
+        txt += f'<text class="p" x="70" y="{y}">{spans}</text>'; y += 32
+    y += 24
+    bx, bw = 70, W - 140; bh = 44 + len(now) * 28 + 10
+    block = f'<rect x="{bx}" y="{y}" width="{bw}" height="{bh}" rx="6" fill="#0b0a09" stroke="{GOLD2}" stroke-opacity=".5"/>'
+    block += f'<rect x="{bx+bw-56}" y="{y+12}" width="40" height="40" rx="4" fill="{V}"/><text class="k" x="{bx+bw-36}" y="{y+41}" text-anchor="middle">今</text>'
+    block += f'<text class="m kk" x="{bx+24}" y="{y+32}">now:</text>'
+    for i, (k, v) in enumerate(now):
+        block += f'<g class="rw" style="animation-delay:{.4+i*.35:.2f}s"><text class="m" x="{bx+48}" y="{y+62+i*28}"><tspan class="kk">{k}:</tspan><tspan class="vv" x="{bx+160}">{esc(v)}</tspan></text></g>'
+    block += f'<rect class="cur" x="{bx+48}" y="{y+52+len(now)*28}" width="9" height="16" fill="{CREAM}"/>'
+    body = f'''<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="8" fill="{PANEL}"/><rect x="1" y="1" width="4" height="{H-2}" rx="2" fill="{V}"/>
+{txt}{block}<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="8" fill="none" stroke="{GOLD2}" stroke-opacity=".75"/>{corners(W, H, GOLD, 12, .9)}'''
+    return svg(W, H, body, css, fnt, para.replace('**', ''))
+
 if __name__ == '__main__':
-    more = {'experience.svg': experience(), 'certs.svg': certs(), 'stack.svg': stack_panel(), 'footer.svg': footer_wave(),
+    more = {'note.svg': note(),'experience.svg': experience(), 'certs.svg': certs(), 'stack.svg': stack_panel(), 'footer.svg': footer_wave(),
             'h-certs.svg': heading(5, '証', 'Education & certificates'), 'h-activity.svg': heading(6, '足跡', 'Activity'),
             'live-portfolio.svg': live('画', 'Portfolio', 'isaac-reis.vercel.app', V2),
             'live-streamhub.svg': live('映', 'StreamHub live', 'streamhub-inwtn.onrender.com', '#e98a5a'),
