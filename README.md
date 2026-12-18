@@ -35,26 +35,22 @@ now:
 </p>
 
 <p align="center">
-  <b>Live&nbsp;→</b>
-  <a href="https://isaac-reis.vercel.app">portfolio</a> ·
-  <a href="https://streamhub-inwtn.onrender.com">StreamHub</a> ·
-  <a href="https://mneme-1b8.pages.dev/">MNEME</a>
+  <a href="https://isaac-reis.vercel.app"><img src="./assets/night/live-portfolio.svg" width="32%" alt="Portfolio: isaac-reis.vercel.app" /></a>
+  <a href="https://streamhub-inwtn.onrender.com"><img src="./assets/night/live-streamhub.svg" width="32%" alt="StreamHub live demo" /></a>
+  <a href="https://mneme-1b8.pages.dev/"><img src="./assets/night/live-mneme.svg" width="32%" alt="MNEME live" /></a>
 </p>
 
 <img src="./assets/night/h-stack.svg" width="100%" alt="Stack" />
 
-<p align="center"><img src="./assets/night/l-back.svg" width="36%" alt="Backend and APIs" /></p>
-<p align="center"><img src="https://skillicons.dev/icons?i=java,spring,php,laravel,python,nodejs,cs,dotnet&theme=dark" alt="Java, Spring Boot, PHP, Laravel, Python, Node.js, C#, .NET" /></p>
-
-<p align="center"><img src="./assets/night/l-front.svg" width="36%" alt="Frontend and motion" /></p>
-<p align="center"><img src="https://skillicons.dev/icons?i=ts,react,nextjs,threejs,html,css&theme=dark" alt="TypeScript, React, Next.js, Three.js, HTML, CSS" /></p>
-
-<p align="center"><img src="./assets/night/l-data.svg" width="36%" alt="Data, AI and tools" /></p>
-<p align="center"><img src="https://skillicons.dev/icons?i=postgres,mysql,docker,git,github,linux,vercel&theme=dark" alt="PostgreSQL, MySQL, Docker, Git, GitHub, Linux, Vercel" /></p>
+<p align="center"><img src="./assets/night/stack.svg" width="100%" alt="Stack: Java, Spring Boot, PHP, Laravel, Python, Node.js, .NET, TypeScript, React, Next.js, Three.js, PostgreSQL, MySQL, Docker, Git, Linux, Vercel, Claude; LLMs, RAG, AI agents, SIEM/IDS, threat detection." /></p>
 
 <img src="./assets/night/h-journey.svg" width="100%" alt="Journey" />
 
-<p align="center"><img src="./assets/night/journey.svg" width="100%" alt="Software engineer at 3D Lab (Sep 2026 to present); software developer (Feb 2025 to Jun 2026); financial analyst at Benericks Cocktail Co (Oct 2020 to Feb 2025); Systems Analysis and Development at Newton Paiva (2025 to present)." /></p>
+<p align="center"><img src="./assets/night/experience.svg" width="100%" alt="Experience: software engineer at 3D Lab (Sep 2026 to present); software developer (Feb 2025 to Jun 2026); financial analyst at Benericks Cocktail Co (Oct 2020 to Feb 2025)." /></p>
+
+<img src="./assets/night/h-certs.svg" width="100%" alt="Education and certificates" />
+
+<p align="center"><img src="./assets/night/certs.svg" width="100%" alt="Systems Analysis and Development at Newton Paiva / Wyden; Google Cybersecurity; IBM Started with Cybersecurity; Santander RAG with ChromaDB and LlamaIndex. Languages: Portuguese native, English B2, writing B1." /></p>
 
 <img src="./assets/night/h-activity.svg" width="100%" alt="Activity" />
 
@@ -65,3 +61,5 @@ now:
 </picture>
 
 <img src="./assets/night/footer.svg" width="100%" alt="またね, thanks for visiting" />
+
+<p align="center"><sub>Footer wave: Katsushika Hokusai, <i>The Great Wave off Kanagawa</i> (c. 1831), public domain.</sub></p>

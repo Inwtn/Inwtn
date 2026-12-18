@@ -326,3 +326,143 @@ if __name__ == '__main__':
         out[f'card-{pid}.svg'] = card(next(x for x in C['projects'] if x['id'] == pid), n)
     for k, v in out.items(): open(os.path.join(OUT, k), 'w').write(v)
     print(' '.join(f'{k}:{len(v)//1024}K' for k, v in out.items()))
+
+# ======================= additions: experience, certificates, live links, stack panel, wave footer =======================
+ICONS = json.load(open(os.path.join(HERE, 'icons.json')))
+EXP = [('SEP 2026 — PRESENT', 'Software engineer', '3D Lab', ['Internal ERP: full-stack features, API integrations, applied AI', 'JavaScript, PHP and Laravel, Python'], '技'),
+       ('FEB 2025 — JUN 2026', 'Software developer', '', ['Java and Spring Boot services, REST APIs, process automation', 'Cash-flow integrations, event-driven microservices'], '工'),
+       ('OCT 2020 — FEB 2025', 'Financial analyst', 'Benericks Cocktail Co', ['Cash flow, bank reconciliation, accounts payable and receivable', 'Automated recurring finance routines with spreadsheets'], '算')]
+CERTS = [('学', 'Systems Analysis and Development', 'Newton Paiva / Wyden', '2025 — present', 'Degree in progress'),
+         ('守', 'Google Cybersecurity', 'Google', '2026', 'Threats, Linux, SIEM / IDS, incident response'),
+         ('盾', 'Started with Cybersecurity', 'IBM', '2026', 'Security concepts, encryption, malware, defense'),
+         ('智', 'RAG with ChromaDB and LlamaIndex', 'Santander', '', 'Python, data analysis, AI applications')]
+
+def experience():
+    W = 1200; H = 96 + len(EXP) * 132
+    allt = ''.join(a + b + c + ''.join(d) for a, b, c, d, _ in EXP)
+    fnt = fonts(Mincho=allt, Body=allt, Mono=allt.upper() + '—', Brush=''.join(e[4] for e in EXP) + '歩み')
+    css = [f'''.w{{font-family:Mono;font-size:11.5px;fill:{GOLD};letter-spacing:1.5px}}.h{{font-family:Mincho;font-size:25px;fill:{CREAM}}}
+.at{{font-family:Body;font-size:17px;fill:{V2}}}.x{{font-family:Body;font-size:15.5px;fill:#c9bfae}}.k{{font-family:Brush;font-size:26px;fill:{CREAM}}}
+.path{{stroke-dasharray:6 8;animation:flow 3s linear infinite}}@keyframes flow{{to{{stroke-dashoffset:-28}}}}
+.row{{opacity:0;animation:row .8s ease forwards}}@keyframes row{{from{{opacity:0;transform:translateX(-12px)}}to{{opacity:1;transform:none}}}}
+.halo{{animation:flick 3.2s ease-in-out infinite}}@keyframes flick{{0%,100%{{opacity:.95}}45%{{opacity:.5}}55%{{opacity:.85}}}}''']
+    rows, y = '', 92
+    for k, (when, role, at, bullets, kj) in enumerate(EXP):
+        lx = 96
+        rows += (f'<g class="row" style="animation-delay:{.3+k*.4:.2f}s">'
+                 f'<circle class="halo" cx="{lx}" cy="{y}" r="34" fill="url(#lg)" style="animation-delay:-{k*.9:.1f}s"/>'
+                 f'<path d="M{lx-15} {y-20} Q {lx-22} {y} {lx-15} {y+20} H {lx+15} Q {lx+22} {y} {lx+15} {y-20} Z" fill="{V}" stroke="#2a0d08" stroke-width="1.6"/>'
+                 + ''.join(f'<path d="M{lx-19} {y-12+q*8} H {lx+19}" stroke="#2a0d08" stroke-opacity=".45"/>' for q in range(4)) +
+                 f'<rect x="{lx-8}" y="{y-25}" width="16" height="5" fill="#2a0d08"/><rect x="{lx-8}" y="{y+20}" width="16" height="5" fill="#2a0d08"/>'
+                 f'<text class="k" x="{lx}" y="{y+9}" text-anchor="middle" fill-opacity=".9">{kj}</text>'
+                 f'<text class="w" x="160" y="{y-18}">{esc(when)}</text><text class="h" x="160" y="{y+12}">{esc(role)}</text>'
+                 f'<text class="at" x="{160+width("Mincho", role, 25)+14:.0f}" y="{y+12}">{esc(at)}</text>'
+                 + ''.join(f'<text class="x" x="160" y="{y+40+i*22}">— {esc(b)}</text>' for i, b in enumerate(bullets)) + '</g>')
+        y += 132
+    body = f'''<defs><radialGradient id="lg"><stop offset="0" stop-color="#ffb066" stop-opacity=".8"/><stop offset="1" stop-color="#ffb066" stop-opacity="0"/></radialGradient>
+{seigaiha('sg', '#3b5b8c', '#101826', 16, .35)}<linearGradient id="vf" x1="0" x2="1"><stop offset=".4" stop-color="{PANEL}"/><stop offset="1" stop-color="{PANEL}" stop-opacity=".15"/></linearGradient></defs>
+<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="8" fill="url(#sg)"/><rect x="1" y="1" width="{W-2}" height="{H-2}" rx="8" fill="url(#vf)"/>
+<path class="path" d="M96 56 V {H-36}" stroke="{GOLD}" stroke-opacity=".45" stroke-width="1.5"/>
+<text x="{W-74}" y="84" font-family="Brush" font-size="60" fill="{CREAM}" fill-opacity=".85" style="writing-mode:vertical-rl">歩み</text>
+{rows}<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="8" fill="none" stroke="{GOLD2}" stroke-opacity=".75"/>{corners(W, H, GOLD, 12, .9)}'''
+    return svg(W, H, body, ''.join(css), fnt, 'Experience: ' + '; '.join(f'{b}, {c} ({a})' for a, b, c, _, _ in EXP))
+
+def certs():
+    W, H = 1200, 300
+    allt = ''.join(''.join(c) for c in CERTS) + 'Languages Portuguese native English B2 writing B1'
+    fnt = fonts(Mincho=allt, Body=allt, Mono=allt.upper() + '·—', Brush=''.join(c[0] for c in CERTS) + '言')
+    css = f'''.k{{font-family:Brush;font-size:30px;fill:{CREAM}}}.t{{font-family:Mincho;font-size:18px;fill:{CREAM}}}.o{{font-family:Mono;font-size:11px;fill:{GOLD};letter-spacing:1.5px}}
+.d{{font-family:Body;font-size:13.5px;fill:#bfb5a4}}.lg{{font-family:Mono;font-size:12px;fill:{CREAM};letter-spacing:2px}}
+.cd{{opacity:0;animation:up .7s ease forwards}}@keyframes up{{from{{opacity:0;transform:translateY(10px)}}to{{opacity:1;transform:none}}}}
+.seal{{transform-box:fill-box;transform-origin:center;animation:sw 6s ease-in-out infinite}}@keyframes sw{{50%{{transform:rotate(-6deg)}}}}'''
+    cw, gap, x0 = 270, 16, 30
+    cards = ''
+    for i, (kj, title, org, when, desc) in enumerate(CERTS):
+        x = x0 + i * (cw + gap)
+        tl = wrap('Mincho', title, 18, cw - 40)[:2]; dl = wrap('Body', desc, 13.5, cw - 40)[:2]
+        cards += (f'<g class="cd" style="animation-delay:{.2+i*.18:.2f}s"><rect x="{x}" y="28" width="{cw}" height="196" rx="6" fill="{PANEL2}" stroke="{GOLD2}" stroke-opacity=".6"/>'
+                  f'<g class="seal" style="animation-delay:-{i}s"><rect x="{x+18}" y="46" width="42" height="42" rx="4" fill="{V}"/><text class="k" x="{x+39}" y="77" text-anchor="middle">{kj}</text></g>'
+                  f'<text class="o" x="{x+72}" y="62">{esc(org.upper())}</text><text class="o" x="{x+72}" y="80" fill-opacity=".7">{esc(when.upper())}</text>'
+                  + ''.join(f'<text class="t" x="{x+20}" y="{120+j*23}">{esc(l)}</text>' for j, l in enumerate(tl))
+                  + ''.join(f'<text class="d" x="{x+20}" y="{176+len(tl)*0+j*19}">{esc(l)}</text>' for j, l in enumerate(dl)) + '</g>')
+    langs = [('PORTUGUESE', 'NATIVE', 1.0), ('ENGLISH', 'B2', .72), ('WRITING', 'B1', .55)]
+    lx, lang = 140, ''
+    for name, lvl, f in langs:
+        lang += (f'<text class="lg" x="{lx}" y="266">{name} · {lvl}</text><rect x="{lx}" y="274" width="200" height="3" rx="1.5" fill="{GOLD}" fill-opacity=".2"/>'
+                 f'<rect class="bar" x="{lx}" y="274" width="{200*f:.0f}" height="3" rx="1.5" fill="{V2}"/>')
+        lx += 330
+    body = f'''<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="8" fill="{PANEL}"/>{cards}
+<rect x="30" y="248" width="34" height="34" rx="4" fill="{V}"/><text class="k" x="47" y="274" text-anchor="middle" font-size="24">言</text>{lang}
+<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="8" fill="none" stroke="{GOLD2}" stroke-opacity=".75"/>'''
+    return svg(W, H, body, css, fnt, 'Education and certifications: ' + '; '.join(f'{c[1]}, {c[2]}' for c in CERTS) + '. Languages: Portuguese native, English B2, writing B1.')
+
+def live(kanji, label, sub, ac):
+    return contact(kanji, label, sub, ac)
+
+def stack_panel():
+    groups = [('裏', 'Backend & APIs', ['java', 'spring', 'php', 'laravel', 'python', 'node', 'csharp']),
+              ('表', 'Frontend & motion', ['ts', 'react', 'next', 'three', 'github']),
+              ('智', 'Data, AI & tools', ['pg', 'mysql', 'docker', 'git', 'linux', 'vercel', 'claude'])]
+    extra = ['LLMs', 'RAG', 'AI agents', 'SIEM / IDS', 'Threat detection']
+    W = 1200; tile = 92; H = 60 + len(groups) * 150 + 70
+    names = ''.join(ICONS[k]['title'] for _, _, ks in groups for k in ks if ICONS.get(k))
+    fnt = fonts(Brush=''.join(g[0] for g in groups) + '技', Mono=''.join(g[1] for g in groups).upper() + names + ''.join(extra).upper() + '/')
+    css = f'''.g{{font-family:Mono;font-size:12px;fill:{GOLD};letter-spacing:3px}}.k{{font-family:Brush;font-size:22px;fill:{V2}}}.n{{font-family:Mono;font-size:10px;fill:{MUTED}}}
+.ch{{font-family:Mono;font-size:11.5px;fill:{CREAM};letter-spacing:1px}}
+.t{{opacity:0;animation:pop .5s cubic-bezier(.3,1.5,.5,1) forwards}}@keyframes pop{{from{{opacity:0;transform:translateY(8px) scale(.9)}}to{{opacity:1;transform:none}}}}
+.ic{{transform-box:fill-box;transform-origin:center;animation:float 5s ease-in-out infinite}}@keyframes float{{50%{{transform:translateY(-3px)}}}}'''
+    out, y, d = '', 52, 0
+    for gk, gname, keys in groups:
+        out += f'<text class="k" x="40" y="{y+6}">{gk}</text><text class="g" x="72" y="{y+2}">{esc(gname.upper())}</text><path d="M{80+width("Mono", gname.upper(), 12)+40*0.25*len(gname):.0f} {y-2} H {W-40}" stroke="{GOLD}" stroke-opacity=".25"/>'
+        x = 40
+        for k in keys:
+            ic = ICONS.get(k)
+            if not ic: continue
+            col = CREAM if d % 3 else '#e9d9b4'   # monochrome, like gold-leaf stamps
+            out += (f'<g class="t" style="animation-delay:{.1+d*.05:.2f}s"><rect x="{x}" y="{y+20}" width="{tile}" height="{tile}" rx="8" fill="{PANEL2}" stroke="{GOLD2}" stroke-opacity=".55"/>'
+                    f'<g class="ic" style="animation-delay:-{d*.4:.1f}s"><g transform="translate({x+tile/2-18} {y+20+16}) scale(1.5)"><path d="{ic["path"]}" fill="{col}"/></g></g>'
+                    f'<text class="n" x="{x+tile/2}" y="{y+20+tile-12}" text-anchor="middle">{esc(ic["title"][:13])}</text></g>')
+            x += tile + 14; d += 1
+        y += 150
+    x = 40
+    out += f'<text class="k" x="40" y="{y+6}">技</text><text class="g" x="72" y="{y+2}">AI · AUTOMATION · SECURITY</text>'
+    for e in extra:
+        w = width('Mono', e.upper(), 11.5) + len(e) * 1 + 30
+        out += f'<rect x="{x}" y="{y+18}" width="{w:.0f}" height="30" rx="15" fill="none" stroke="{V2}" stroke-opacity=".7"/><text class="ch" x="{x+15}" y="{y+38}">{esc(e.upper())}</text>'
+        x += w + 10
+    body = f'''<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="8" fill="{PANEL}"/>{out}
+<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="8" fill="none" stroke="{GOLD2}" stroke-opacity=".75"/>{corners(W, H, GOLD, 12, .9)}'''
+    return svg(W, H, body, css, fnt, 'Stack: Java, Spring Boot, PHP, Laravel, Python, Node.js, .NET, TypeScript, React, Next.js, Three.js, GSAP, PostgreSQL, MySQL, Docker, Git, Linux, Vercel, Claude; LLMs, RAG, AI agents, SIEM/IDS, threat detection')
+
+def footer_wave():
+    """Hokusai's Great Wave (1831, public domain) rolling in from the right, a red moon, またね"""
+    W, H = 1200, 300
+    fnt = fonts(Brush='またね', Mono='THANKS FOR VISITING · ISAAC ALMEIDA', Mincho='See you around.')
+    pet, pcss = petals(W, H, 12, 41)
+    css = f'''.k{{font-family:Brush;font-size:54px;fill:{CREAM}}}.l{{font-family:Mono;font-size:11px;fill:{GOLD};letter-spacing:3px}}.s{{font-family:Mincho;font-size:20px;fill:#cfc5b4}}
+.wave{{transform-origin:70% 100%;animation:surge 9s ease-in-out infinite}}@keyframes surge{{50%{{transform:scale(1.025) translateX(-6px)}}}}
+.moon{{animation:hov 10s ease-in-out infinite}}@keyframes hov{{50%{{transform:translateY(-5px)}}}}
+.foam{{animation:foam linear infinite;opacity:0}}@keyframes foam{{0%{{opacity:0;transform:translate(0,0)}}20%{{opacity:.9}}100%{{opacity:0;transform:translate(-40px,-30px)}}}}{pcss}'''
+    r = random.Random(8)
+    foam = ''.join(f'<circle class="foam" cx="{r.uniform(620,1000):.0f}" cy="{r.uniform(90,200):.0f}" r="{r.uniform(1,2.6):.1f}" fill="{CREAM}" style="animation-duration:{r.uniform(3,6):.1f}s;animation-delay:-{r.uniform(0,6):.1f}s"/>' for _ in range(26))
+    body = f'''<defs><linearGradient id="fl" x1="0" x2="1"><stop offset=".42" stop-color="{PANEL}"/><stop offset=".66" stop-color="{PANEL}" stop-opacity=".0"/></linearGradient>
+<linearGradient id="ft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{PANEL}" stop-opacity=".7"/><stop offset=".3" stop-color="{PANEL}" stop-opacity="0"/></linearGradient>
+<pattern id="ln" width="8" height="6" patternUnits="userSpaceOnUse"><rect width="8" height="4" fill="{V}"/><rect y="4" width="8" height="2" fill="#8f2a1c"/></pattern>
+<radialGradient id="mg"><stop offset=".6" stop-color="{V}" stop-opacity=".35"/><stop offset="1" stop-color="{V}" stop-opacity="0"/></radialGradient><clipPath id="c"><rect width="{W}" height="{H}" rx="8"/></clipPath></defs>
+<g clip-path="url(#c)"><rect width="{W}" height="{H}" fill="{PANEL}"/>
+<g class="wave"><image href="{img64(os.path.join(HERE, 'art/greatwave.jpg'), q=86)}" x="440" y="-70" width="760" height="470" preserveAspectRatio="xMidYMid slice"/></g>
+<rect width="{W}" height="{H}" fill="url(#fl)"/><rect width="{W}" height="{H}" fill="url(#ft)"/>
+{foam}{pet}
+<g class="moon"><circle cx="420" cy="120" r="86" fill="url(#mg)"/><circle cx="420" cy="120" r="48" fill="url(#ln)"/></g>
+<text class="k" x="60" y="132">またね</text><text class="s" x="62" y="172">See you around.</text><text class="l" x="62" y="206">THANKS FOR VISITING · ISAAC ALMEIDA</text></g>
+<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="8" fill="none" stroke="{GOLD2}" stroke-opacity=".75"/>{corners(W, H, GOLD, 12, .9)}'''
+    return svg(W, H, body, css, fnt, 'またね, thanks for visiting')
+
+if __name__ == '__main__':
+    more = {'experience.svg': experience(), 'certs.svg': certs(), 'stack.svg': stack_panel(), 'footer.svg': footer_wave(),
+            'h-certs.svg': heading(5, '証', 'Education & certificates'), 'h-activity.svg': heading(6, '足跡', 'Activity'),
+            'live-portfolio.svg': live('画', 'Portfolio', 'isaac-reis.vercel.app', V2),
+            'live-streamhub.svg': live('映', 'StreamHub live', 'streamhub-inwtn.onrender.com', '#e98a5a'),
+            'live-mneme.svg': live('記', 'MNEME live', 'mneme-1b8.pages.dev', '#7fa3c9')}
+    for k, v in more.items(): open(os.path.join(OUT, k), 'w').write(v)
+    print(' '.join(f'{k}:{len(v)//1024}K' for k, v in more.items()))
