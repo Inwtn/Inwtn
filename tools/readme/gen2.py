@@ -85,16 +85,21 @@ def banner():
 .k{{font-family:Brush;font-size:22px;fill:{V2};letter-spacing:4px}}.s{{font-family:Body;font-size:22px;fill:#d9cfbd}}
 .m{{font-family:Mono;font-size:12px;fill:{GOLD};letter-spacing:3.5px}}
 .art{{transform-origin:62% 40%;animation:kb 26s ease-in-out infinite alternate}}@keyframes kb{{from{{transform:scale(1.02)}}to{{transform:scale(1.09) translate(-14px,6px)}}}}
-.reveal{{animation:wipe 1.8s cubic-bezier(.2,.7,.2,1) .4s both}}@keyframes wipe{{from{{clip-path:inset(0 100% 0 0)}}to{{clip-path:inset(0 -5% 0 0)}}}}
+.reveal{{animation:wipe 2.2s cubic-bezier(.45,.05,.3,1) .4s both}}.wet{{animation:wet 2.6s ease .4s both}}@keyframes wet{{0%{{opacity:0}}40%{{opacity:.55}}100%{{opacity:0}}}}
+.dr{{opacity:0;transform-box:fill-box;transform-origin:center;animation:drop .35s cubic-bezier(.3,1.8,.5,1) forwards}}@keyframes drop{{from{{opacity:0;transform:scale(0)}}to{{opacity:.85;transform:scale(1)}}}}@keyframes wipe{{from{{clip-path:inset(0 100% 0 0)}}to{{clip-path:inset(0 -5% 0 0)}}}}
 .up{{animation:up 1.1s ease 1.3s both}}.up2{{animation-delay:1.6s}}@keyframes up{{from{{opacity:0;transform:translateY(10px)}}to{{opacity:1;transform:none}}}}
 .seal{{transform-box:fill-box;transform-origin:center;animation:stamp .55s cubic-bezier(.3,1.7,.5,1) 2s both}}@keyframes stamp{{from{{opacity:0;transform:scale(2) rotate(-12deg)}}to{{opacity:1;transform:scale(1) rotate(-5deg)}}}}
 .line{{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.6s ease 1.5s forwards}}@keyframes draw{{to{{stroke-dashoffset:0}}}}
 .eye{{animation:eye 4s ease-in-out infinite}}@keyframes eye{{50%{{opacity:.15}}}}
 {pcss}{ecss}{shcss}'''
-    sx = 64 + width('Mincho', 'Isaac Almeida', 70) - 13 + 40
+    NW = 480; NH = NW * 223 / 1415
+    NAME = img64(os.path.join(HERE, 'art/name-ink.png'), mime='image/webp', maxw=1415, q=90) if False else 'data:image/png;base64,' + base64.b64encode(cv2.imencode('.webp', cv2.imread(os.path.join(HERE, 'art/name-ink.png'), cv2.IMREAD_UNCHANGED), [cv2.IMWRITE_WEBP_QUALITY, 90])[1].tobytes()).decode()
+    NAME = NAME.replace('data:image/png', 'data:image/webp')
+    sx = 58 + NW + 44
     k_ = max(1100 / 1672, 560 / 941); ox_ = 120 + (1100 - 1672 * k_) / 2; oy_ = -40 + (560 - 941 * k_) / 2
     EX = lambda x: ox_ + x * k_; EY = lambda y: oy_ + y * k_
     body = f'''<defs>{GLOW}
+<filter id="bleed" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
 <linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="{BG}" stop-opacity="1"/><stop offset=".12" stop-color="{BG}" stop-opacity="1"/><stop offset=".45" stop-color="{BG}" stop-opacity=".72"/><stop offset=".72" stop-color="{BG}" stop-opacity=".04"/><stop offset="1" stop-color="{BG}" stop-opacity="0"/></linearGradient>
 <linearGradient id="foot" x1="0" y1="0" x2="0" y2="1"><stop offset=".72" stop-color="{BG}" stop-opacity="0"/><stop offset="1" stop-color="{BG}" stop-opacity=".9"/></linearGradient>
 <radialGradient id="eg"><stop offset="0" stop-color="#ffb347" stop-opacity=".9"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
@@ -106,9 +111,10 @@ def banner():
 <rect width="{W}" height="{H}" fill="url(#shade)"/><rect width="{W}" height="{H}" fill="url(#foot)"/>
 {emb}{pet}
 <text class="k up" x="66" y="150">{kana}</text>
-<g class="reveal"><text class="t" x="62" y="232">Isaac Almeida</text></g>
+<g class="reveal"><image class="wet" href="{NAME}" x="58" y="{232-NH+10:.0f}" width="{NW}" height="{NH:.0f}" filter="url(#bleed)"/><image href="{NAME}" x="58" y="{232-NH+10:.0f}" width="{NW}" height="{NH:.0f}"/></g>
+{''.join(f'<circle class="dr" cx="{cx}" cy="{cy}" r="{rr}" fill="{CREAM}" style="animation-delay:{d}s"/>' for cx, cy, rr, d in [(96, 150, 2.6, .7), (210, 238, 1.8, 1.0), (300, 146, 3.1, 1.2), (395, 242, 2.0, 1.5), (470, 152, 1.6, 1.7), (520, 236, 2.4, 1.9)])}
 <g class="seal"><rect x="{sx-26:.0f}" y="168" width="52" height="52" rx="5" fill="{V}"/><text x="{sx:.0f}" y="206" font-family="Brush" font-size="36" fill="{CREAM}" text-anchor="middle">技</text></g>
-<path class="line" d="M66 262 H 486" stroke="{GOLD}" stroke-width="1.2"/>
+<path class="line" d="M66 262 H 530" stroke="{GOLD}" stroke-width="1.2"/>
 <text class="s up" x="66" y="300">Software engineer at 3D Lab</text>
 <text class="m up up2" x="67" y="338">ERP · INTEGRATIONS · AUTOMATION · APPLIED AI</text>
 {sh}{corners(W, H, GOLD, 16, 1.1)}
